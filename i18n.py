@@ -1,5 +1,10 @@
 """Bilingual strings."""
 
+LANG_ALIASES = {
+    "zh_CN": "zh", "zh_TW": "zh", "zh_HK": "zh",
+    "en_US": "en", "en_GB": "en", "en_AU": "en",
+}
+
 STRINGS = {
     "en": {
         "title": "Word Ladder",
@@ -32,6 +37,9 @@ STRINGS = {
         "solved": "Solved! Score {score}",
         "failed": "Out of moves. Shortest path: {path}",
         "quit_round": "Round abandoned.",
+        "header_line": "=" * 24,
+        "path_separator": " -> ",
+        "score_entry": "{idx}. {name} - {score} ({difficulty})",
     },
     "zh": {
         "title": "单词阶梯",
@@ -64,12 +72,16 @@ STRINGS = {
         "solved": "已解决！分数 {score}",
         "failed": "步数耗尽。最短路径：{path}",
         "quit_round": "已放弃本局。",
+        "header_line": "=" * 24,
+        "path_separator": " -> ",
+        "score_entry": "{idx}. {name} - {score} ({difficulty})",
     },
 }
 
 
 def t(lang, key, **kwargs):
-    text = STRINGS.get(lang, STRINGS["en"]).get(key, key)
+    resolved = LANG_ALIASES.get(lang, lang)
+    text = STRINGS.get(resolved, STRINGS["en"]).get(key, key)
     try:
         return text.format(**kwargs)
     except Exception:

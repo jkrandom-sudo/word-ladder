@@ -18,9 +18,10 @@ def _print(out, text=""):
 
 
 def show_header(settings, out):
-    _print(out, "=" * 24)
-    _print(out, i18n.t(settings["lang"], "title"))
-    _print(out, "=" * 24)
+    lang = settings["lang"]
+    _print(out, i18n.t(lang, "header_line"))
+    _print(out, i18n.t(lang, "title"))
+    _print(out, i18n.t(lang, "header_line"))
 
 
 def show_help(settings, input_func=input, out=sys.stdout):
@@ -39,7 +40,8 @@ def show_scores(settings, input_func=input, out=sys.stdout):
     if not scores:
         _print(out, i18n.t(lang, "no_scores"))
     for idx, item in enumerate(scores, 1):
-        _print(out, f"{idx}. {item['name']} - {item['score']} ({item['difficulty']})")
+        _print(out, i18n.t(lang, "score_entry", idx=idx, name=item['name'],
+                       score=item['score'], difficulty=item['difficulty']))
     input_func(i18n.t(lang, "press_enter"))
 
 
@@ -81,7 +83,8 @@ def play_round(settings, sound, input_func=input, out=sys.stdout, rng=None):
     _print(out, i18n.t(lang, "puzzle", start=start, goal=goal))
     while moves_left > 0:
         _print(out, i18n.t(lang, "status", current=current,
-                           moves=moves_left, path=" -> ".join(path)))
+                           moves=moves_left,
+                           path=i18n.t(lang, "path_separator").join(path)))
         try:
             raw = input_func(i18n.t(lang, "word_prompt"))
         except EOFError as exc:
@@ -113,7 +116,8 @@ def play_round(settings, sound, input_func=input, out=sys.stdout, rng=None):
                     "moves_left": moves_left, "difficulty": difficulty}
     sound.lose()
     shortest = core.shortest_path(start, goal, words)
-    _print(out, i18n.t(lang, "failed", path=" -> ".join(shortest or [])))
+    _print(out, i18n.t(lang, "failed",
+                           path=i18n.t(lang, "path_separator").join(shortest or [])))
     return {"result": "loss", "score": 0, "path": path,
             "moves_left": 0, "difficulty": difficulty}
 

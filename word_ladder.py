@@ -32,6 +32,10 @@ def differs_by_one(a, b):
 
 def valid_step(current, nxt, words):
     nxt = nxt.strip().lower()
+    if not nxt or not nxt.isalpha():
+        return False
+    if len(nxt) != len(current):
+        return False
     return nxt in words and differs_by_one(current, nxt)
 
 
